@@ -25,21 +25,22 @@ const normalizedSiteUrl = (envSiteUrl || defaultSiteUrl).replace(/\/+$/, '');
 
 export const siteConfig: SiteConfig = {
 	name: 'Luka Nikolic Design',
-	title: 'Luka Nikolic Design | Product / UX Designer Portfolio',
+	title: 'Luka Nikolic Design | Creative Lead Portfolio',
 	description:
-		'Luka Nikolic is a Product / UX Designer creating clear, conversion-focused websites, e-commerce experiences, dashboards, and design systems.',
+		'Luka Nikolic is a Creative Lead with 10 years of experience combining graphic design, web design, front-end development, and SEO to launch conversion-focused websites and products.',
 	// Set SITE_URL or PUBLIC_SITE_URL to keep canonicals, robots.txt, and the sitemap aligned in each environment.
 	siteUrl: normalizedSiteUrl,
 	email: 'lukanikolicdesign@gmail.com',
 	locale: 'en-US',
 	authorName: 'Luka Nikolic Design',
-	authorRole: 'Product / UX Designer',
+	authorRole: 'Creative Lead',
 	keywords: [
-		'product designer portfolio',
-		'UX designer portfolio',
+		'creative lead portfolio',
+		'web designer portfolio',
 		'e-commerce web design',
 		'design systems',
 		'conversion-focused web design',
+		'front-end development',
 	],
 	ogImage: '/og-image.svg',
 	navLinks: [
