@@ -343,6 +343,15 @@ a { color: inherit; }
 .story--framed .compare--img .compare__stage { max-width: 960px; margin-inline: auto; }
 @media (max-width: 860px) { .sm--wf { grid-template-columns: minmax(0, 1fr); } .sm--wf .sm__head { display: none; } }
 @media (max-width: 420px) { .nav__links { gap: 12px; } .nav__links a { font-size: 14px; } }
+/* Concepts */
+.case--tray { --c: #f1f2ee; --on: var(--ink); }
+.concept-note { margin: var(--space-8) 0 0; padding: var(--space-4) var(--space-6); border-radius: var(--radius-chip, 3px); background: #fdf1d6; color: #5b4300; font-size: 15px; line-height: 1.5; }
+.concept-note b { color: #3d2d00; }
+.sm--one { grid-template-columns: minmax(0, 1fr) minmax(250px, 300px); }
+.phones--4 { grid-template-columns: repeat(4, minmax(0, 230px)); gap: var(--space-8); }
+@media (max-width: 860px) { .phones--4 { grid-template-columns: repeat(2, minmax(0, 220px)); } }
+@media (max-width: 860px) { .sm--one { grid-template-columns: minmax(0, 1fr); } }
+.case--tray .outcomes li::before { background: var(--ink); }
 
 /* Legal links in the footer base */
 .footer__legal { margin-left: 12px; color: var(--ink-muted); }

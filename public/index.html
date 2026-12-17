@@ -194,6 +194,9 @@ a { color: inherit; }
 }
 .card:focus-visible { outline-offset: 4px; box-shadow: 0 0 0 1px var(--rule), 0 22px 44px -18px color-mix(in srgb, var(--c) 70%, transparent); }
 
+.card--tray { --c: var(--tray); --on: var(--ink); }
+.section--concepts { padding-top: var(--space-16); }
+@media (min-width: 721px) { .bento.bento--concepts { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: none; grid-auto-rows: auto; } .bento--concepts > li, .bento--concepts > li:nth-child(1), .bento--concepts > li:nth-child(2) { grid-area: auto; grid-column: auto; min-height: 280px; } .bento--concepts .card__title { font-size: clamp(28px, 2.6vw, 36px) !important; } }
 /* About */
 .about { display: grid; grid-template-columns: 1fr; gap: var(--space-12); align-items: center; }
 @media (min-width: 900px) { .about { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-24); } }
@@ -365,6 +368,39 @@ a { color: inherit; }
             </div>
           </div>
           <div class="card__strip"><span class="card__code">LN 01</span><span class="card__meta">2020–2022 · UX and UI</span></div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+    <section class="wrap section section--concepts" id="concepts" aria-labelledby="concepts-title">
+    <div class="section__head">
+      <h2 class="section__title" id="concepts-title">Concepts</h2>
+      <p class="section__aside">Self-initiated projects with made-up brands and data, to show how I approach SaaS and mobile problems.</p>
+    </div>
+    <ul class="bento bento--concepts">
+      <li>
+        <a class="card card--rose" href="work/reorder.html">
+          <div class="card__field" style="view-transition-name: card-reorder">
+            <div class="card__top"><span>Concept · B2B SaaS</span><span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M10 5l4 4-4 4"/></svg></span></div>
+            <div class="card__body">
+              <h3 class="card__title">A reorder planner for small Shopify brands</h3>
+              <p class="card__summary">Tells founders which suppliers to order from this week, how much, and what it costs.</p>
+            </div>
+          </div>
+          <div class="card__strip"><span class="card__code">LN 05</span><span class="card__meta">2026 · Concept</span></div>
+        </a>
+      </li>
+      <li>
+        <a class="card card--tray" href="work/returns.html">
+          <div class="card__field" style="view-transition-name: card-returns">
+            <div class="card__top"><span>Concept · Mobile</span><span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M10 5l4 4-4 4"/></svg></span></div>
+            <div class="card__body">
+              <h3 class="card__title">Returns that turn into exchanges</h3>
+              <p class="card__summary">A mobile returns flow that offers the right size first, without hiding the refund.</p>
+            </div>
+          </div>
+          <div class="card__strip"><span class="card__code">LN 06</span><span class="card__meta">2026 · Concept</span></div>
         </a>
       </li>
     </ul>
