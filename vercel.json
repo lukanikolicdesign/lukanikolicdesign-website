@@ -1,5 +1,82 @@
 {
   "framework": "astro",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/resume",
+      "destination": "/resume.html",
+      "permanent": true
+    },
+    {
+      "source": "/resume/",
+      "destination": "/resume.html",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/work/",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/work/page/:path*",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/work/recon",
+      "destination": "/work/recon.html",
+      "permanent": true
+    },
+    {
+      "source": "/work/recon/",
+      "destination": "/work/recon.html",
+      "permanent": true
+    },
+    {
+      "source": "/work/casper",
+      "destination": "/work/casper.html",
+      "permanent": true
+    },
+    {
+      "source": "/work/casper/",
+      "destination": "/work/casper.html",
+      "permanent": true
+    },
+    {
+      "source": "/work/primestyle",
+      "destination": "/work/primestyle.html",
+      "permanent": true
+    },
+    {
+      "source": "/work/primestyle/",
+      "destination": "/work/primestyle.html",
+      "permanent": true
+    },
+    {
+      "source": "/work/mv-augusta",
+      "destination": "/work/mv-agusta.html",
+      "permanent": true
+    },
+    {
+      "source": "/work/mv-augusta/",
+      "destination": "/work/mv-agusta.html",
+      "permanent": true
+    }
+  ]
 }

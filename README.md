@@ -220,3 +220,7 @@ This project is licensed under the [MIT License](./LICENSE).
 - Keep project copy and images aligned with the case studies shown on the site.
 - Set `SITE_URL` or `PUBLIC_SITE_URL` before deploying so SEO URLs do not point to the demo domain.
 - The social share image is stored at `public/og-image.svg`.
+
+## Portfolio pages (v2)
+
+The home page, résumé and case studies are static HTML in `public/` (`index.html`, `resume.html`, `work/*.html`, `case.css`, `img/`). Astro still builds the 404, cookies, privacy and terms pages, the sitemap and robots.txt. Old routes (`/about`, `/resume`, `/work/*`) redirect to the new pages in `netlify.toml` and `vercel.json`. Archivo is self-hosted from `public/fonts/`.
