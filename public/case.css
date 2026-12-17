@@ -342,7 +342,8 @@ a { color: inherit; }
 /* Casper: keep the old 836px screenshot close to its real size */
 .story--framed .compare--img .compare__stage { max-width: 960px; margin-inline: auto; }
 @media (max-width: 860px) { .sm--wf { grid-template-columns: minmax(0, 1fr); } .sm--wf .sm__head { display: none; } }
-@media (max-width: 420px) { .nav__links { gap: 12px; } .nav__links a { font-size: 14px; } }
+@media (max-width: 420px) { .nav { gap: 12px; } .nav__name { white-space: nowrap; font-size: 16px; } .nav__links { gap: 11px; } .nav__links a { font-size: 13.5px; white-space: nowrap; } }
+@media (max-width: 359px) { .nav__name { font-size: 14.5px; } .nav__links { gap: 8px; } .nav__links a { font-size: 12.5px; } }
 /* Concepts */
 .case--tray { --c: #f1f2ee; --on: var(--ink); }
 .concept-note { margin: var(--space-8) 0 0; padding: var(--space-4) var(--space-6); border-radius: var(--radius-chip, 3px); background: #fdf1d6; color: #5b4300; font-size: 15px; line-height: 1.5; }
@@ -355,6 +356,15 @@ a { color: inherit; }
 a.shot__frame { display: block; cursor: zoom-in; }
 @media (max-width: 600px) { .shot__frame--m { aspect-ratio: var(--ar-m); } }
 .shot__frame picture { display: contents; }
+.phones--1 { grid-template-columns: minmax(0, 260px); }
+@media (max-width: 720px) { .phones--1 { grid-template-columns: minmax(0, 220px); } }
+.sm__zoom::after, a.shot__frame::after { content: "Click to enlarge"; position: absolute; right: 10px; bottom: 10px; z-index: 3; padding: 5px 10px; border-radius: 99px; background: rgba(21, 23, 28, 0.78); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.2; pointer-events: none; }
+@media (hover: none) { .sm__zoom::after, a.shot__frame::after { content: "Tap to enlarge"; } }
+.meta > div { min-width: 0; } .meta dd { overflow-wrap: anywhere; }
+.next__card > span:first-child { min-width: 0; }
+@media (max-width: 359px) { .next__card { padding: var(--space-6); gap: var(--space-3); } .next__title { font-size: 1.75rem; } }
+html { overflow-x: clip; }
+@media (max-width: 600px) { .sm__marks li { width: 18px; height: 18px; margin: -9px 0 0 -9px; font-size: 10px; line-height: 18px; box-shadow: 0 0 0 1.5px #fff, 0 1px 4px rgb(21 23 28 / 0.3); } .sm__zoom::after, a.shot__frame::after { font-size: 11px; padding: 4px 8px; right: 6px; bottom: 6px; } }
 
 /* Legal links in the footer base */
 .footer__legal { margin-left: 12px; color: var(--ink-muted); }
