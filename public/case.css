@@ -372,6 +372,10 @@ html { overflow-x: clip; }
 .js-reveal .rv--media { transform: translateY(36px) scale(.985); }
 .js-reveal .rv.in { opacity: 1; transform: none; }
 @media print { .js-reveal .rv { opacity: 1 !important; transform: none !important; transition: none !important; } }
+/* Markers on the wireframes may sit on the frame edge: let them overflow, keep the image corners rounded */
+.sm__stage { overflow: visible; }
+.sm__stage > img, .sm__stage > picture, .sm__stage > picture > img { border-radius: calc(var(--sm-r, 14px) - 1px); }
+.sm__stage:not(.sm--wf .sm__stage) { --sm-r: 10px; }
 
 /* Legal links in the footer base */
 .footer__legal { margin-left: 12px; color: var(--ink-muted); }
