@@ -1,3 +1,25 @@
+/* Section links scroll without adding #section to the address bar. */
+(() => {
+  const strip = () => { if (location.hash) history.replaceState(history.state, '', location.pathname + location.search); };
+  const go = id => {
+    const el = id === 'top' ? document.body : document.getElementById(id);
+    if (!el) return false;
+    if (id === 'top') window.scrollTo({ top: 0 }); else el.scrollIntoView();
+    if (!el.matches('a, button, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+    return true;
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.pathname !== location.pathname || !u.hash) return;
+    if (go(decodeURIComponent(u.hash.slice(1)))) { e.preventDefault(); strip(); }
+  });
+  // Arriving from another page (e.g. /#work): the browser has already scrolled; tidy the address.
+  if (location.hash) addEventListener('load', () => setTimeout(strip, 50), { once: true });
+  addEventListener('hashchange', () => setTimeout(strip, 50));
+})();
 /* Scroll-in reveal. Content stays visible without JS or with reduced motion. */
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
