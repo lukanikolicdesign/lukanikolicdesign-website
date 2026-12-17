@@ -23,7 +23,7 @@ export default defineConfig({
 		mdx(),
 		sitemap({
 			// The portfolio pages are static HTML in public/, so list them for the sitemap.
-			customPages: ['/', '/resume.html', '/work/recon.html', '/work/casper.html', '/work/primestyle.html', '/work/mv-agusta.html', '/work/reorder.html', '/work/returns.html'].map((p) => new URL(p, siteConfig.siteUrl).href),
+			customPages: ['/', '/resume', '/work/recon', '/work/casper', '/work/primestyle', '/work/mv-agusta', '/work/reorder', '/work/returns'].map((p) => new URL(p, siteConfig.siteUrl).href),
 			filter(page) {
 				const pathname = new URL(page).pathname;
 				return !['/cookies/', '/privacy/', '/terms/'].includes(pathname);
