@@ -247,6 +247,32 @@ a { color: inherit; }
   .card, .card__arrow, .socials a { transition: none; }
   .card:hover { transform: none; }
 }
+/* hero variant ultramarine */
+.hero .marquee__list li:nth-child(5n+1) { --c: #fff; }
+.nav { position: relative; z-index: 2; }
+.hero { margin-top: -88px; padding-top: calc(88px + var(--space-12)); min-height: 100svh; position: relative; overflow: hidden; }
+.hero { background: #2238c9; color: #fff; }
+.nav, .nav a { color: #fff; } .nav__links a[aria-current="page"], .nav__links a:hover { border-color: #fff; }
+.hero .status { background: rgba(255,255,255,.14); color: #fff; } .hero .status::before { background: #7ee2b0; }
+.hero__lead { color: rgba(255,255,255,.78); } .hero__lead strong { color: #fff; }
+.hero .btn--primary { background: #fff; color: #2238c9; } .hero .btn--primary:hover { background: #fff; color: #15171c; }
+.hero .btn--secondary { color: #fff; border-color: rgba(255,255,255,.55); } .hero .btn--secondary:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+.marquee { border-color: rgba(255,255,255,.22); }
+
+.hero__demo { display: inline-flex; align-items: center; gap: 10px; margin-top: var(--space-6); padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; transition: background 200ms var(--ease-out); animation: fade 900ms 540ms var(--ease-out) both; }
+.hero__demo:hover { background: rgba(255,255,255,.2); }
+.hero__demo:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hero__demo .dot { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #2238c9; }
+.hero__demo .dot svg { width: 12px; height: 12px; }
+.hero__demo .arr { transition: transform 200ms var(--ease-out); } .hero__demo:hover .arr { transform: translateX(3px); }
+.brands { margin: var(--space-8) auto 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 36px; animation: fade 900ms 640ms var(--ease-out) both; }
+.brands__label { width: 100%; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.62); margin-bottom: 4px; }
+.brands span:not(.brands__label) { font-size: 20px; font-weight: 800; font-stretch: 120%; letter-spacing: -0.01em; color: rgba(255,255,255,.82); }
+.marquee { margin-top: var(--space-8); }
+.hero__demo .sm { display: none; } @media (max-width: 560px) { .hero__demo .lg { display: none; } .hero__demo .sm { display: inline; } }
+.hero__name .ch { display: inline-block; transition: font-stretch 380ms var(--ease-out); }
+@media (max-width: 720px) { .brands { gap: 6px 22px; } .brands span:not(.brands__label) { font-size: 16px; } .hero__demo { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .hero__demo, .brands { animation: none; } }
 .footer__legal { margin-left: 12px; color: var(--ink-muted); }
 .footer__cookie { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .footer__legal a { color: inherit; }
@@ -298,7 +324,7 @@ a { color: inherit; }
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero__inner">
       <span class="status">Open to senior product design roles</span>
-      <h1 class="hero__name" id="hero-title"><span class="line"><span>Luka</span></span><span class="line"><span>Nikolic.</span></span></h1>
+      <h1 class="hero__name" id="hero-title"><span class="line"><span data-wdth>Luka</span></span><span class="line"><span data-wdth>Nikolic.</span></span></h1>
       <p class="hero__lead"><strong>Product and UX designer.</strong> 10 years designing stores and products that sell, for brands like Casper, MV Agusta and PrimeStyle.</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="#work">See selected work
@@ -306,6 +332,8 @@ a { color: inherit; }
         </a>
         <a class="btn btn--secondary" href="resume.html">View résumé</a>
       </div>
+      <a class="hero__demo" href="work/recon.html#try"><span class="dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5Z" fill="currentColor"/></svg></span><span class="lg">Try a product I designed, live in your browser</span><span class="sm">Try a live product demo</span> <span class="arr" aria-hidden="true">→</span></a>
+      <p class="brands"><span class="brands__label">Worked with</span><span>Casper</span><span>MV Agusta</span><span>PrimeStyle</span><span>Diligent</span></p>
     </div>
 
     <div class="marquee" aria-label="Skills">
@@ -456,6 +484,14 @@ a { color: inherit; }
       });
     });
   }
+</script>
+<script>
+(()=>{const h=document.querySelector('.hero__name');if(!h)return;
+h.querySelectorAll('[data-wdth]').forEach(w=>{const t=w.textContent;w.textContent='';[...t].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;w.appendChild(s)});w.setAttribute('aria-hidden','true');const sr=document.createElement('span');sr.textContent=t;sr.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';w.parentNode.appendChild(sr)});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover)').matches)return;
+const chs=[...h.querySelectorAll('.ch')];let raf=0;
+h.addEventListener('pointermove',e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>chs.forEach(c=>{const r=c.getBoundingClientRect();const d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));const f=Math.max(0,1-d/240);c.style.fontStretch=(125-f*55)+'%'}))});
+h.addEventListener('pointerleave',()=>chs.forEach(c=>c.style.fontStretch=''));})();
 </script>
 <script src="/cookie-consent.js" defer></script>
 </body>
