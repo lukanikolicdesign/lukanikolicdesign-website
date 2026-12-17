@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reorder (concept): A reorder planner for small Shopify brands · Luka Nikolic</title>
-<meta name="claude:search" content="A concept case study from Luka Nikolic’s portfolio: Reorder, a reorder planner for small Shopify brands. It covers the problem, a real audit of Shopify inventory apps, the idea, a flow diagram, setup, two main screens and two edge cases with numbered design decisions, and how it would be tested. It is clearly labelled as a concept with made-up data.">
+<meta name="claude:search" content="A concept case study from Luka Nikolic’s portfolio: Reorder, a reorder planner for small Shopify brands. It covers the problem, a real audit of Shopify inventory apps, the idea and flow, setup, two main screens, two edge cases, and what changed from the first version, and how it would be tested. It is clearly labelled as a concept with made-up data.">
 <meta name="description" content="A concept for founders who reorder stock from a spreadsheet. Instead of another forecast table, it tells you which suppliers to order from this week, how much, and what it costs.">
 <meta name="color-scheme" content="light">
 <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,15 +77,10 @@
 
   <section class="block" aria-labelledby="idea">
     <h2 class="block__title" id="idea">The idea</h2>
-    <div class="prose"><p class="big">Start from the order, not the forecast.</p><p>Reorder groups everything by supplier and by the day you have to order, because lead time decides when. Every suggestion shows what it prevents and what it costs, so the founder can say yes in a minute or dig in when something looks off.</p><ol class="steps"><li><b>This week</b><p>The suppliers to order from before their deadline, sorted by date, with the cash it takes.</p></li><li><b>Review</b><p>One supplier’s order: what to buy, what not to, and why, product by product.</p></li><li><b>Send</b><p>Create the purchase order in Shopify and move on.</p></li></ol></div>
+    <div class="prose"><p class="big">Start from the order, not the forecast.</p><p>Reorder groups everything by supplier and by the day you have to order, because lead time decides when. Every suggestion shows what’s at risk and what it costs, so the founder can say yes in a minute or dig in when something looks off.</p><p>Setup happens once. After that it’s a weekly loop, with two edge cases branching off it.</p></div>
   </section>
 
-  <section class="block" aria-labelledby="flowmap">
-    <h2 class="block__title" id="flowmap">The flow</h2>
-    <div class="prose"><p>Setup happens once. After that it’s a weekly loop, and two edge cases branch off it: a product too new to forecast well, and a week that would go over budget.</p></div>
-  </section>
-
-  <div class="shots"><figure class="shot"><a class="shot__frame sm__zoom" data-zoom href="../img/concept-reorder-flow.jpg" style="--ar:1440 / 540"><img src="../img/concept-reorder-flow.jpg" alt="Flow diagram: connect Shopify, add suppliers, set a budget, then every Monday forecasts update, order this week, review a supplier order, check the budget, create the purchase order and mark it received. Edge cases: little sales history and over budget." loading="lazy" decoding="async"></a></figure></div>
+  <div class="shots"><figure class="shot"><a class="shot__frame shot__frame--m sm__zoom" data-zoom href="../img/concept-reorder-flow.jpg" style="--ar:1440 / 540; --ar-m:400 / 1000"><picture><source media="(max-width: 600px)" srcset="../img/concept-reorder-flow-m.jpg"><img src="../img/concept-reorder-flow.jpg" alt="Flow diagram: connect Shopify, add suppliers, set a budget, then every Monday forecasts update, order this week, review a supplier order, check the budget, create the purchase order and mark it received. Edge cases: little sales history and over budget." loading="lazy" decoding="async"></picture></a></figure></div>
 
   <section class="block" aria-labelledby="setup">
     <h2 class="block__title" id="setup">Setting up</h2>
@@ -131,14 +126,16 @@
     <div class="sm__notes"><ol class="sm__list"><li data-n="1"><span class="sm__key" aria-hidden="true">1</span><div><b>A range, not a number.</b> With only 9 weeks of sales, Reorder shows 40 to 70 units and suggests 54, instead of pretending to know.</div></li><li data-n="2"><span class="sm__key" aria-hidden="true">2</span><div><b>It says what it’s based on.</b> The product’s own weeks plus the launch of a similar product, linked, so the founder can check the comparison.</div></li><li data-n="3"><span class="sm__key" aria-hidden="true">3</span><div><b>The trade-off in money and dates.</b> Order more and tie up €140, or order less and risk running out on Feb 10. Then three plain buttons.</div></li><li data-n="4"><span class="sm__key" aria-hidden="true">4</span><div><b>Show the overshoot.</b> The budget bar turns red past the limit, with the sum written out so nobody has to do the maths.</div></li><li data-n="5"><span class="sm__key" aria-hidden="true">5</span><div><b>Fixes, not a warning.</b> Three ways out, each with its effect: split an order, move a supplier a week, or raise the budget. The first one sells nothing out.</div></li></ol></div>
   </div>
 
+  <section class="block" aria-labelledby="v1">
+    <h2 class="block__title" id="v1">First version vs now</h2>
+    <div class="prose"><p>After a critique pass on the first version, I added supplier setup and the two edge cases above, and changed three things on the home screen.</p><ul class="outcomes"><li><b>No checkboxes.</b> Ticking suppliers suggested you could order several at once without reviewing them. Now each order is reviewed on its own.</li><li><b>“Lost sales” became “sales at risk”.</b> “Prevents €4,800 lost sales” claimed a certainty no forecast has. “~€4,800 at risk” says the same thing honestly.</li><li><b>A button that names the next step.</b> “Review 3 orders” became “Start with Porto Knitwear”, the supplier with the earliest deadline.</li></ul></div>
+  </section>
+
+  <div class="shots shots--two shots--tight"><figure class="shot"><a class="shot__frame sm__zoom" data-zoom href="../img/concept-reorder-v1-crop.jpg" style="--ar:2352 / 1220"><img src="../img/concept-reorder-v1-crop.jpg" alt="First version of the home screen: checkboxes beside each supplier, a Prevents column with lost sales amounts, and a Review 3 orders button" loading="lazy" decoding="async"></a><figcaption>First version</figcaption></figure><figure class="shot"><a class="shot__frame sm__zoom" data-zoom href="../img/concept-reorder-v2-crop.jpg" style="--ar:2352 / 1220"><img src="../img/concept-reorder-v2-crop.jpg" alt="Current home screen: no checkboxes, a Sales at risk column with approximate amounts, and a Start with Porto Knitwear button" loading="lazy" decoding="async"></a><figcaption>Now</figcaption></figure></div>
+
   <section class="block" aria-labelledby="test">
     <h2 class="block__title" id="test">How I’d test it</h2>
     <div class="prose"><p>This hasn’t been tested with anyone. If I were taking it further, this is how I’d check it.</p><ul class="outcomes"><li><b>Five founders, their own data.</b> Load a store’s real sales and ask them to place this week’s orders, then compare with what their spreadsheet says.</li><li><b>Time to a confident order.</b> The goal is under five minutes per supplier, with the founder able to say why each quantity is right.</li><li><b>Where they override.</b> Every edited quantity points to a forecast the founder doesn’t trust, and that’s the next thing to fix.</li></ul></div>
-  </section>
-
-  <section class="block" aria-labelledby="worked">
-    <h2 class="block__title" id="worked">Decisions behind it</h2>
-    <div class="prose"><div class="decision"><h3>Suppliers, not products</h3><p>Founders place orders with suppliers, so that’s the unit of work. A product list is still one click away.</p></div><div class="decision"><h3>Money next to every suggestion</h3><p>A small brand’s real limit is cash, so cost and sales at risk sit beside every quantity.</p></div><div class="decision"><h3>Show confidence, not just numbers</h3><p>A forecast that hides its uncertainty gets ignored the first time it’s wrong.</p></div></div>
   </section>
 
 

@@ -353,6 +353,8 @@ a { color: inherit; }
 @media (max-width: 860px) { .sm--one { grid-template-columns: minmax(0, 1fr); } }
 .case--tray .outcomes li::before { background: var(--ink); }
 a.shot__frame { display: block; cursor: zoom-in; }
+@media (max-width: 600px) { .shot__frame--m { aspect-ratio: var(--ar-m); } }
+.shot__frame picture { display: contents; }
 
 /* Legal links in the footer base */
 .footer__legal { margin-left: 12px; color: var(--ink-muted); }
