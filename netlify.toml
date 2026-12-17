@@ -4,3 +4,80 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Old Astro routes → the static portfolio pages
+[[redirects]]
+  from = "/about"
+  to = "/#about"
+  status = 301
+
+[[redirects]]
+  from = "/about/"
+  to = "/#about"
+  status = 301
+
+[[redirects]]
+  from = "/resume"
+  to = "/resume.html"
+  status = 301
+
+[[redirects]]
+  from = "/resume/"
+  to = "/resume.html"
+  status = 301
+
+[[redirects]]
+  from = "/work"
+  to = "/#work"
+  status = 301
+
+[[redirects]]
+  from = "/work/"
+  to = "/#work"
+  status = 301
+
+[[redirects]]
+  from = "/work/page/*"
+  to = "/#work"
+  status = 301
+
+[[redirects]]
+  from = "/work/recon"
+  to = "/work/recon.html"
+  status = 301
+
+[[redirects]]
+  from = "/work/recon/"
+  to = "/work/recon.html"
+  status = 301
+
+[[redirects]]
+  from = "/work/casper"
+  to = "/work/casper.html"
+  status = 301
+
+[[redirects]]
+  from = "/work/casper/"
+  to = "/work/casper.html"
+  status = 301
+
+[[redirects]]
+  from = "/work/primestyle"
+  to = "/work/primestyle.html"
+  status = 301
+
+[[redirects]]
+  from = "/work/primestyle/"
+  to = "/work/primestyle.html"
+  status = 301
+
+[[redirects]]
+  from = "/work/mv-augusta"
+  to = "/work/mv-agusta.html"
+  status = 301
+
+[[redirects]]
+  from = "/work/mv-augusta/"
+  to = "/work/mv-agusta.html"
+  status = 301
+

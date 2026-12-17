@@ -1,0 +1,147 @@
+/* Recon design system sheet, rebuilt from the Figma overview. 1672 x 941 canvas, scaled as one image. */
+.fs { position: relative; width: 1672px; height: 941px; background: #f9f9f9; font-family: "Inter", "IBM Plex Sans", system-ui, sans-serif; color: #1d2230; -webkit-font-smoothing: antialiased; }
+.fs svg { display: block; }
+.fs-at { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; display: flex; align-items: center; justify-content: center; }
+.fs-frame { position: absolute; border: 1.5px dashed #c49bff; border-radius: 6px; }
+.fs-frame--strong { border: 2px dashed #9b5cf6; border-radius: 8px; }
+.fs-chip { padding: 3px 5px; font-size: 8.5px; line-height: 1; color: #1d2230; background: #fff; border: 1px solid #cfcfcf; border-radius: 2px; }
+.fs-chip--l { transform: translate(0, -50%); }
+.fs-chip--b { padding: 7px 8px; font-size: 14px; border-color: #c8c8c8; }
+
+/* Tree */
+.fs-tree { transform: translate(0, -50%); gap: 6px; font-size: 12.5px; color: #1d2230; }
+.fs-tree svg { width: 15px; height: 15px; }
+.fs-tree.is-sel { color: #527afd; }
+.fs-tchev { width: 12px; height: 12px; color: #527afd; }
+.fs-tchev svg { width: 12px; height: 12px; }
+.fs-tchev--hov { width: 22px; height: 22px; border-radius: 50%; background: #dde4ff; color: #3d5abe; }
+.fs-tfocus { position: absolute; height: 30px; border: 1.5px solid #527afd; border-radius: 4px; }
+
+/* Avatars */
+.fs-av { border-radius: 50%; background: #fff; border: 1.2px solid #d4d4d4; font-weight: 700; color: #1d2230; overflow: hidden; }
+.fs-av--icon svg { width: 100%; height: 100%; }
+.fs-av--icon { color: #4a4f5c; }
+.fs-av--icon svg circle, .fs-av--icon svg path { fill: currentColor; stroke: none; }
+.fs-av--icon svg { transform: translateY(14%) scale(.92); }
+.fs-av--img { border: 0; background: #1d2230; }
+.fs-av--img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fs-av--stk { box-shadow: 0 0 0 1.5px #fff; }
+.fs-av--more { background: #fff; border: 1.5px solid #d4d4d4; font-weight: 600; }
+
+/* Buttons */
+.fs-btn { gap: 8px; width: 119px; height: 34px; border-radius: 3px; font-size: 11.5px; font-weight: 600; border: 1px solid transparent; }
+.fs-btn svg { width: 15px; height: 15px; }
+.fs-btn--pri { background: #527afd; color: #fff; }
+.fs-btn--pri.is-hov { background: #3d5abe; }
+.fs-btn--pri.is-dis, .fs-btn--out.is-dis { background: #ececee; color: #1d2230; }
+.fs-btn--out.is-dis { border-color: #c4c4c4; }
+.fs-btn.is-foc { width: 123px; height: 38px; box-shadow: inset 0 0 0 2px #fff; outline: 1.5px solid #527afd; outline-offset: 0; }
+.fs-btn--pri.is-foc { border: 1.5px solid #527afd; box-shadow: inset 0 0 0 1.5px #fff; }
+.fs-btn--tra { color: #527afd; background: transparent; }
+.fs-btn--tra.is-hov { background: #dde4ff; }
+.fs-btn--tra.is-dis { color: #1d2230; }
+.fs-btn--tra.is-foc { background: #fff; border: 1.5px solid #527afd; box-shadow: none; outline: 0; border-radius: 4px; }
+.fs-btn--out { background: #fff; color: #527afd; border-color: #9fb3f5; }
+.fs-btn--out.is-hov { background: #dde4ff; border-color: #527afd; }
+.fs-btn--out.is-foc { background: #fff; border: 1.5px solid #527afd; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #527afd; outline: 0; }
+
+/* Tags */
+.fs-tag { gap: 6px; width: 84px; height: 38px; border-radius: 4px; border: 1px solid #c4c4c4; background: #fff; font-size: 18px; color: #1d2230; }
+.fs-tag svg { width: 24px; height: 24px; }
+.fs-tag--information { background: #dde4ff; border-color: #527afd; color: #527afd; }
+.fs-tag--success { background: #e6f5e3; border-color: #7fca78; color: #4aa84a; }
+.fs-tag--warning { background: #fdeedd; border-color: #f2a65c; color: #e88a2e; }
+.fs-tag--error { background: #fde0e0; border-color: #ef6b6b; color: #e03b3b; }
+.fs-tag--disabled { background: #ececee; border-color: #a8a8a8; color: #1d2230; }
+
+/* Date field and calendar */
+.fs-lbl { transform: translate(0, -50%); gap: 8px; font-size: 13px; }
+.fs-help { width: 17px; height: 17px; color: #527afd; }
+.fs-hint { transform: translate(0, -50%); font-size: 13px; color: #8a8a8a; }
+.fs-date { position: absolute; width: 200px; height: 34px; display: flex; border: 1px solid #c8c8c8; border-radius: 3px; overflow: hidden; background: #fff; }
+.fs-date span { flex: 1; padding: 0 10px; display: flex; align-items: center; font-size: 13px; color: #6b6b6b; }
+.fs-date i { width: 40px; display: grid; place-items: center; background: #527afd; color: #fff; }
+.fs-date i svg { width: 18px; height: 18px; }
+.fs-cal { position: absolute; width: 200px; height: 210px; border: 1px solid #d0d0d0; border-radius: 4px; background: #fff; }
+.fs-cnav { width: 15px; height: 15px; color: #527afd; }
+.fs-cmon { font-size: 13px; color: #527afd; }
+.fs-cd { width: 22px; height: 22px; font-size: 12.5px; border-radius: 2px; }
+.fs-cd--sel { background: #527afd; color: #fff; }
+.fs-cd--out { background: #ececee; color: #1d2230; }
+
+/* Rings */
+.fs-ring { position: absolute; }
+.fs-ringt { color: #527afd; font-weight: 400; }
+
+/* Checkboxes */
+.fs-cb { width: 28px; height: 28px; border-radius: 4px; border: 1.5px solid #c8c8c8; background: #fff; color: #fff; }
+.fs-cb svg { width: 20px; height: 20px; }
+.fs-cb--off.is-hov { background: #dde4ff; border-color: #3d5abe; }
+.fs-cb.is-foc { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #527afd; }
+.fs-cb.is-dis { background: #ececee; border-color: #a8a8a8; color: #1d2230; }
+.fs-cb.is-err { background: #fde0e0; border-color: #e03b3b; color: #e03b3b; }
+.fs-cb--on, .fs-cb--ind { background: #527afd; border-color: #527afd; }
+.fs-cb--on.is-hov, .fs-cb--ind.is-hov { background: #3d5abe; border-color: #3d5abe; }
+.fs-cb--on.is-dis, .fs-cb--ind.is-dis { background: #ececee; border-color: #a8a8a8; }
+.fs-cb--on.is-err, .fs-cb--ind.is-err { background: #fde0e0; border-color: #e03b3b; }
+
+/* Spinners */
+.fs-dots { position: absolute; width: 40px; height: 40px; }
+
+/* Inputs */
+.fs-rule { position: absolute; height: 1px; background: #e0e0e0; }
+.fs-in { gap: 6px; width: 130px; height: 23px; padding: 0 8px; justify-content: flex-start; border: 1px solid #c8c8c8; border-radius: 2px; background: #fff; font-size: 9px; color: #8a8a8a; }
+.fs-in svg { width: 11px; height: 11px; color: #6b6b6b; flex: none; }
+.fs-in span { flex: 1; }
+.fs-in.is-filled { color: #1d2230; }
+.fs-in.is-hov { border-color: #527afd; }
+.fs-in.is-hov svg { color: #527afd; }
+.fs-in.is-filled.is-hov { background: #dde4ff; }
+.fs-in.is-foc { width: 134px; height: 27px; border: 1.5px solid #527afd; box-shadow: inset 0 0 0 1.5px #fff; }
+.fs-in.is-err { border-color: #ef6b6b; color: #ef6b6b; }
+.fs-in.is-err svg { color: #ef6b6b; }
+.fs-in.is-filled.is-err { background: #fde0e0; color: #1d2230; }
+.fs-in.is-suc { border-color: #7fca78; color: #4aa84a; }
+.fs-in.is-suc svg { color: #4aa84a; }
+.fs-in.is-filled.is-suc { background: #e6f5e3; color: #1d2230; }
+.fs-in.is-dis { background: #ececee; border-color: #d0d0d0; }
+.fs-in.is-dis svg { color: #1d2230; }
+
+.sc-frame--sheet { border-radius: 14px; border: 1px solid #e3e6ec; box-shadow: 0 30px 60px -30px rgba(29, 34, 48, 0.35), 0 2px 6px rgba(29, 34, 48, 0.05); background: #f9f9f9; }
+.sc-frame--sheet::after { display: none; }
+.sc-frame--sheet .sc-scale { width: 1672px; }
+.fs-tree { font-size: 11.5px; gap: 5px; }
+.fs-tree svg { width: 14px; height: 14px; }
+.fs-btn svg { width: 17px; height: 17px; }
+.fs-av--icon svg { transform: translateY(17%) scale(1.12); }
+.fs-av--icon svg { transform: translateY(20%) scale(1.25); }
+/* All frames share the bold Figma component-set outline */
+.fs-frame, .fs-frame--strong { border: 2px dashed #9b5cf6; border-radius: 8px; }
+/* Focus tree rows: content lives inside the box, indented by level */
+.fs-tfocus { width: 126px; display: flex; align-items: center; gap: 8px; box-sizing: border-box; }
+.fs-tfocus .fs-tree { position: static; transform: none; display: flex; align-items: center; }
+.fs-tfocus .fs-tchev { display: grid; place-items: center; flex: none; }
+.fs-tsp { width: 12px; flex: none; }
+/* Loaders spin */
+.fs-dots { animation: fs-spin 1s steps(8) infinite; transform-origin: 50% 50%; }
+@keyframes fs-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .fs-dots { animation: none; } }
+.fs-tfocus { width: 134px; }
+.fs-tfocus { width: 128px; }
+/* ---------- Motion ---------- */
+.fs-cd { transition: background-color .25s ease, color .25s ease; }
+.fs-date span { transition: color .2s; }
+.fs-date span.is-val, .fs-type.is-val { color: #1d2230; }
+.fs-type.is-val::after { content: ""; display: inline-block; width: 1px; height: 11px; margin-left: 1px; vertical-align: -2px; background: #527afd; animation: fs-caret 1s steps(1) infinite; }
+@keyframes fs-caret { 50% { opacity: 0; } }
+.fs-toggle svg { opacity: 0; transform: scale(.4); transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.3,1.4); }
+.fs-toggle { transition: background-color .2s, border-color .2s; }
+.fs-toggle.is-checked { background: #527afd; border-color: #527afd; }
+.fs-toggle.is-checked svg { opacity: 1; transform: none; }
+.is-live .fs-live { animation-duration: 3s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+.is-live .fs-btn--pri.fs-live { animation-name: fs-hov-pri; }
+.is-live .fs-btn--tra.fs-live { animation-name: fs-hov-tra; }
+.is-live .fs-btn--out.fs-live { animation-name: fs-hov-out; }
+@keyframes fs-hov-pri { 0%, 30%, 70%, 100% { background: #527afd; transform: translate(-50%, -50%); } 40%, 55% { background: #3d5abe; transform: translate(-50%, -50%) scale(1.04); } 48% { transform: translate(-50%, -50%) scale(.97); } }
+@keyframes fs-hov-tra { 0%, 30%, 70%, 100% { background: transparent; transform: translate(-50%, -50%); } 40%, 55% { background: #dde4ff; transform: translate(-50%, -50%) scale(1.04); } 48% { transform: translate(-50%, -50%) scale(.97); } }
+@keyframes fs-hov-out { 0%, 30%, 70%, 100% { background: #fff; border-color: #9fb3f5; transform: translate(-50%, -50%); } 40%, 55% { background: #dde4ff; border-color: #527afd; transform: translate(-50%, -50%) scale(1.04); } 48% { transform: translate(-50%, -50%) scale(.97); } }

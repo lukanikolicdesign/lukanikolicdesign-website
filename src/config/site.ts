@@ -42,7 +42,7 @@ export const siteConfig: SiteConfig = {
 		'conversion-focused web design',
 		'front-end development',
 	],
-	ogImage: '/og-image.svg',
+	ogImage: '/og/home.jpg',
 	navLinks: [
 		{ href: '/work', label: 'Projects' },
 		{ href: '/about', label: 'About' },
