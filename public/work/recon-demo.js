@@ -407,6 +407,7 @@ $('#rx-view-analytics').addEventListener('click', e => {
   if (b.dataset.dim) { S.dim = b.dataset.dim; $$('[data-dim]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawBars(); }
 });
 const ro = new ResizeObserver(() => { if (S.view === 'analytics') drawChart(); coach(); });
+{ let q = 0; const m = $('.rx-main'); if (m) m.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; coach(); }); }, { passive: true }); }
 ro.observe(root);
 
 /* ---------- Guided demo: tasks, coach marks, completion ---------- */
@@ -445,7 +446,12 @@ const coach = () => {
   const node = t && $(t[0]);
   if (!node || !node.offsetParent) { el.hidden = true; return; }
   node.classList.add('rx-pulse');
-  if (el.textContent !== t[1]) { el.textContent = t[1]; el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); }
+  const main = $('.rx-main'), boxed = main && main.scrollHeight > main.clientHeight + 4 && main.contains(node);
+  if (el.textContent !== t[1]) {
+    el.textContent = t[1]; el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in');
+    if (boxed) { const mr = main.getBoundingClientRect(), nr = node.getBoundingClientRect(); if (nr.top < mr.top + 8 || nr.bottom > mr.bottom - 60) main.scrollTo({ top: main.scrollTop + nr.top - mr.top - 72, behavior: 'smooth' }); }
+  }
+  if (boxed) { const mr = main.getBoundingClientRect(), nr = node.getBoundingClientRect(); if (nr.bottom < mr.top || nr.top > mr.bottom) { el.hidden = true; return; } }
   el.hidden = false;
   const w = $('.rx-window').getBoundingClientRect(), r = node.getBoundingClientRect();
   const tw = el.offsetWidth, side = node.classList.contains('rx-tab') && getComputedStyle($('.rx-side')).flexDirection === 'column';

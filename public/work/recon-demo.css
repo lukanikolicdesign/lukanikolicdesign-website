@@ -374,3 +374,11 @@ textarea.rx-input { height: auto; min-height: 64px; padding: 8px 10px; resize: v
   .rx-task::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; bottom: -6px; }
   .rx-tasks ol { padding-block: 6px; margin-block: -6px; }
 }
+
+/* Phones: the demo is a fixed-height window; the content scrolls inside it */
+@media (max-width: 600px) {
+  .rx-window { display: flex; flex-direction: column; height: min(640px, 80svh); }
+  .rx-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .rx-side { flex: none; }
+  .rx-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+}
