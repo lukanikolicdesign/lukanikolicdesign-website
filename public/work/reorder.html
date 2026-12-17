@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reorder (concept): A reorder planner for small Shopify brands · Luka Nikolic</title>
-<meta name="claude:search" content="A concept case study from Luka Nikolic’s portfolio: Reorder, a reorder planner for small Shopify brands. It covers the problem, a real audit of Shopify inventory apps, the idea, two screens with numbered design decisions, and how it would be tested. It is clearly labelled as a concept with made-up data.">
+<meta name="claude:search" content="A concept case study from Luka Nikolic’s portfolio: Reorder, a reorder planner for small Shopify brands. It covers the problem, a real audit of Shopify inventory apps, the idea, a flow diagram, setup, two main screens and two edge cases with numbered design decisions, and how it would be tested. It is clearly labelled as a concept with made-up data.">
 <meta name="description" content="A concept for founders who reorder stock from a spreadsheet. Instead of another forecast table, it tells you which suppliers to order from this week, how much, and what it costs.">
 <meta name="color-scheme" content="light">
 <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -63,7 +63,7 @@
 </header>
 
 <main id="story" class="wrap story story--framed">
-  <div class="shots"><figure class="shot"><div class="shot__frame" style="--ar:1440 / 780"><img src="../img/concept-reorder-week.jpg" alt="The Reorder home screen: cash for stock this month, products at risk of selling out, and three suppliers to order from by Friday with order-by dates, lost sales prevented and confidence" decoding="async"></div></figure></div>
+  <div class="shots"><figure class="shot"><div class="shot__frame" style="--ar:1440 / 780"><img src="../img/concept-reorder-week.jpg" alt="The Reorder home screen: cash for stock this month, products at risk of selling out, and three suppliers to order from by Friday with order-by dates, sales at risk, order value and confidence" decoding="async"></div></figure></div>
   <p class="concept-note"><b>This is a concept.</b> Reorder and Loomwell are made up, and so are all names and numbers on the screens. There was no client and no user testing. The competitor audit is real.</p>
   <section class="block" aria-labelledby="problem">
     <h2 class="block__title" id="problem">The problem</h2>
@@ -80,6 +80,24 @@
     <div class="prose"><p class="big">Start from the order, not the forecast.</p><p>Reorder groups everything by supplier and by the day you have to order, because lead time decides when. Every suggestion shows what it prevents and what it costs, so the founder can say yes in a minute or dig in when something looks off.</p><ol class="steps"><li><b>This week</b><p>The suppliers to order from before their deadline, sorted by date, with the cash it takes.</p></li><li><b>Review</b><p>One supplier’s order: what to buy, what not to, and why, product by product.</p></li><li><b>Send</b><p>Create the purchase order in Shopify and move on.</p></li></ol></div>
   </section>
 
+  <section class="block" aria-labelledby="flowmap">
+    <h2 class="block__title" id="flowmap">The flow</h2>
+    <div class="prose"><p>Setup happens once. After that it’s a weekly loop, and two edge cases branch off it: a product too new to forecast well, and a week that would go over budget.</p></div>
+  </section>
+
+  <div class="shots"><figure class="shot"><a class="shot__frame sm__zoom" data-zoom href="../img/concept-reorder-flow.jpg" style="--ar:1440 / 540"><img src="../img/concept-reorder-flow.jpg" alt="Flow diagram: connect Shopify, add suppliers, set a budget, then every Monday forecasts update, order this week, review a supplier order, check the budget, create the purchase order and mark it received. Edge cases: little sales history and over budget." loading="lazy" decoding="async"></a></figure></div>
+
+  <section class="block" aria-labelledby="setup">
+    <h2 class="block__title" id="setup">Setting up</h2>
+    <div class="prose"><p>The forecast is only as good as the lead times, so setup asks for those and little else.</p></div>
+  </section>
+
+  <div class="sm sm--wf sm--one" data-sm style="--ar:1440 / 640">
+    <div class="sm__head" aria-hidden="true"><span>Supplier setup</span><span>Decisions</span></div>
+    <figure class="sm__cell"><a class="sm__stage sm__zoom" data-sm-anchor data-zoom href="../img/concept-reorder-setup.jpg"><img src="../img/concept-reorder-setup.jpg" alt="The supplier setup screen with numbered decisions" loading="lazy" decoding="async"><ol class="sm__marks" aria-hidden="true"><li data-n="1" style="left:14.24%;top:7.81%">1</li><li data-n="2" style="left:44.03%;top:30.00%">2</li><li data-n="3" style="left:44.03%;top:68.59%">3</li><li data-n="4" style="left:15.69%;top:77.50%">4</li><li data-n="5" style="left:14.31%;top:90.00%">5</li></ol></a><figcaption class="sm__mlabel">Supplier setup</figcaption></figure>
+    <div class="sm__notes"><ol class="sm__list"><li data-n="1"><span class="sm__key" aria-hidden="true">1</span><div><b>Three steps, shown up front.</b> Connect, suppliers, budget. The founder knows how long this takes before starting.</div></li><li data-n="2"><span class="sm__key" aria-hidden="true">2</span><div><b>Vendors come from Shopify.</b> The list is pre-filled from product data, so the only typing is lead time, minimum order and order day.</div></li><li data-n="3"><span class="sm__key" aria-hidden="true">3</span><div><b>Missing, not blocking.</b> Kalda’s lead time is flagged, but setup can continue. Its suggestions get lower confidence until it’s filled in.</div></li><li data-n="4"><span class="sm__key" aria-hidden="true">4</span><div><b>Not every vendor is a supplier.</b> Products made in-house are left out of reorder suggestions, with one click to include them.</div></li><li data-n="5"><span class="sm__key" aria-hidden="true">5</span><div><b>A way out for “I don’t know”.</b> Use the last delivery time for now. Reorder learns real lead times from received orders.</div></li></ol></div>
+  </div>
+
   <section class="block" aria-labelledby="week">
     <h2 class="block__title" id="week">This week</h2>
     <div class="prose"><p>The home screen answers “what do I have to do this week?” before anything else.</p></div>
@@ -87,8 +105,8 @@
 
   <div class="sm sm--wf sm--one" data-sm style="--ar:1440 / 780">
     <div class="sm__head" aria-hidden="true"><span>This week</span><span>Decisions</span></div>
-    <figure class="sm__cell"><a class="sm__stage sm__zoom" data-sm-anchor data-zoom href="../img/concept-reorder-week.jpg"><img src="../img/concept-reorder-week.jpg" alt="The Reorder home screen with numbered decisions" loading="lazy" decoding="async"><ol class="sm__marks" aria-hidden="true"><li data-n="1" style="left:18.61%;top:22.44%">1</li><li data-n="2" style="left:18.61%;top:38.46%">2</li><li data-n="3" style="left:41.67%;top:51.28%">3</li><li data-n="4" style="left:52.78%;top:51.28%">4</li><li data-n="5" style="left:75.97%;top:51.28%">5</li></ol></a><figcaption class="sm__mlabel">This week</figcaption></figure>
-    <div class="sm__notes"><ol class="sm__list"><li data-n="1"><span class="sm__key" aria-hidden="true">1</span><div><b>Cash first.</b> The budget bar shows what’s already ordered and what this week would add, before any product appears.</div></li><li data-n="2"><span class="sm__key" aria-hidden="true">2</span><div><b>Grouped by deadline.</b> Suppliers you must order from by Friday come first. Lead time decides the date, not the stock level.</div></li><li data-n="3"><span class="sm__key" aria-hidden="true">3</span><div><b>The reason in one line.</b> Each row names the product that runs out and when, so the urgency is visible without opening it.</div></li><li data-n="4"><span class="sm__key" aria-hidden="true">4</span><div><b>What it prevents.</b> Lost sales, in euros, makes the trade-off against the order value easy to judge.</div></li><li data-n="5"><span class="sm__key" aria-hidden="true">5</span><div><b>How sure it is.</b> New products with little history get a lower confidence and say why, so they get a closer look.</div></li></ol></div>
+    <figure class="sm__cell"><a class="sm__stage sm__zoom" data-sm-anchor data-zoom href="../img/concept-reorder-week.jpg"><img src="../img/concept-reorder-week.jpg" alt="The Reorder home screen with numbered decisions" loading="lazy" decoding="async"><ol class="sm__marks" aria-hidden="true"><li data-n="1" style="left:17.36%;top:22.44%">1</li><li data-n="2" style="left:17.36%;top:38.21%">2</li><li data-n="3" style="left:37.36%;top:49.74%">3</li><li data-n="4" style="left:49.17%;top:50.90%">4</li><li data-n="5" style="left:74.17%;top:50.90%">5</li></ol></a><figcaption class="sm__mlabel">This week</figcaption></figure>
+    <div class="sm__notes"><ol class="sm__list"><li data-n="1"><span class="sm__key" aria-hidden="true">1</span><div><b>Cash first.</b> The budget bar shows what’s already ordered and what this week would add, before any product appears.</div></li><li data-n="2"><span class="sm__key" aria-hidden="true">2</span><div><b>Grouped by deadline.</b> Suppliers you must order from by Friday come first. Lead time decides the date, not the stock level.</div></li><li data-n="3"><span class="sm__key" aria-hidden="true">3</span><div><b>The reason in one line.</b> Each row names the product that runs out and when, so the urgency is visible without opening it.</div></li><li data-n="4"><span class="sm__key" aria-hidden="true">4</span><div><b>Sales at risk.</b> A rough figure for what you’d lose if it sold out before the next delivery, so the order value has something to be weighed against.</div></li><li data-n="5"><span class="sm__key" aria-hidden="true">5</span><div><b>How sure it is.</b> New products with little history get a lower confidence and say why, so they get a closer look.</div></li></ol></div>
   </div>
 
   <section class="block" aria-labelledby="review">
@@ -98,8 +116,19 @@
 
   <div class="sm sm--wf sm--one" data-sm style="--ar:1440 / 700">
     <div class="sm__head" aria-hidden="true"><span>Order review</span><span>Decisions</span></div>
-    <figure class="sm__cell"><a class="sm__stage sm__zoom" data-sm-anchor data-zoom href="../img/concept-reorder-order.jpg"><img src="../img/concept-reorder-order.jpg" alt="The order review screen for one supplier with numbered decisions" loading="lazy" decoding="async"><ol class="sm__marks" aria-hidden="true"><li data-n="1" style="left:2.22%;top:15.00%">1</li><li data-n="2" style="left:37.50%;top:33.71%">2</li><li data-n="3" style="left:51.74%;top:33.71%">3</li><li data-n="4" style="left:2.22%;top:71.43%">4</li><li data-n="5" style="left:70.00%;top:35.71%">5</li><li data-n="6" style="left:70.00%;top:80.00%">6</li></ol></a><figcaption class="sm__mlabel">Order review</figcaption></figure>
+    <figure class="sm__cell"><a class="sm__stage sm__zoom" data-sm-anchor data-zoom href="../img/concept-reorder-order.jpg"><img src="../img/concept-reorder-order.jpg" alt="The order review screen for one supplier with numbered decisions" loading="lazy" decoding="async"><ol class="sm__marks" aria-hidden="true"><li data-n="1" style="left:1.11%;top:15.00%">1</li><li data-n="2" style="left:36.39%;top:33.71%">2</li><li data-n="3" style="left:50.69%;top:33.71%">3</li><li data-n="4" style="left:1.81%;top:71.43%">4</li><li data-n="5" style="left:69.72%;top:35.71%">5</li><li data-n="6" style="left:69.72%;top:80.00%">6</li></ol></a><figcaption class="sm__mlabel">Order review</figcaption></figure>
     <div class="sm__notes"><ol class="sm__list"><li data-n="1"><span class="sm__key" aria-hidden="true">1</span><div><b>The deadline is the title.</b> Order by Tuesday, with lead time, minimum order and arrival date right under it.</div></li><li data-n="2"><span class="sm__key" aria-hidden="true">2</span><div><b>Cover after arrival.</b> Weeks of stock once the order lands, so the founder judges the quantity in time, not units.</div></li><li data-n="3"><span class="sm__key" aria-hidden="true">3</span><div><b>Every quantity is editable.</b> The suggestion is a starting point. Totals and the budget update as you change it.</div></li><li data-n="4"><span class="sm__key" aria-hidden="true">4</span><div><b>Not needed, but shown.</b> Products with enough stock say until when, which builds trust that nothing was missed.</div></li><li data-n="5"><span class="sm__key" aria-hidden="true">5</span><div><b>The forecast, drawn.</b> Stock with and without the order on one chart, with the lead time shaded.</div></li><li data-n="6"><span class="sm__key" aria-hidden="true">6</span><div><b>Why this number.</b> Three plain sentences explain the suggestion: the trend, the season and the coverage.</div></li></ol></div>
+  </div>
+
+  <section class="block" aria-labelledby="edge">
+    <h2 class="block__title" id="edge">Edge cases</h2>
+    <div class="prose"><p>The happy path is easy to design. These two are where a founder would stop trusting the tool if it got them wrong.</p></div>
+  </section>
+
+  <div class="sm sm--wf sm--one" data-sm style="--ar:1440 / 430">
+    <div class="sm__head" aria-hidden="true"><span>Edge cases A and B</span><span>Decisions</span></div>
+    <figure class="sm__cell"><a class="sm__stage sm__zoom" data-sm-anchor data-zoom href="../img/concept-reorder-edge.jpg"><img src="../img/concept-reorder-edge.jpg" alt="Two edge case panels: a product with 9 weeks of sales showing a suggested range, and a week that goes over budget with three ways to fix it" loading="lazy" decoding="async"><ol class="sm__marks" aria-hidden="true"><li data-n="1" style="left:2.64%;top:40.00%">1</li><li data-n="2" style="left:2.50%;top:50.70%">2</li><li data-n="3" style="left:2.50%;top:81.86%">3</li><li data-n="4" style="left:51.39%;top:34.88%">4</li><li data-n="5" style="left:51.39%;top:50.70%">5</li></ol></a><figcaption class="sm__mlabel">Edge cases A and B</figcaption></figure>
+    <div class="sm__notes"><ol class="sm__list"><li data-n="1"><span class="sm__key" aria-hidden="true">1</span><div><b>A range, not a number.</b> With only 9 weeks of sales, Reorder shows 40 to 70 units and suggests 54, instead of pretending to know.</div></li><li data-n="2"><span class="sm__key" aria-hidden="true">2</span><div><b>It says what it’s based on.</b> The product’s own weeks plus the launch of a similar product, linked, so the founder can check the comparison.</div></li><li data-n="3"><span class="sm__key" aria-hidden="true">3</span><div><b>The trade-off in money and dates.</b> Order more and tie up €140, or order less and risk running out on Feb 10. Then three plain buttons.</div></li><li data-n="4"><span class="sm__key" aria-hidden="true">4</span><div><b>Show the overshoot.</b> The budget bar turns red past the limit, with the sum written out so nobody has to do the maths.</div></li><li data-n="5"><span class="sm__key" aria-hidden="true">5</span><div><b>Fixes, not a warning.</b> Three ways out, each with its effect: split an order, move a supplier a week, or raise the budget. The first one sells nothing out.</div></li></ol></div>
   </div>
 
   <section class="block" aria-labelledby="test">
@@ -109,7 +138,7 @@
 
   <section class="block" aria-labelledby="worked">
     <h2 class="block__title" id="worked">Decisions behind it</h2>
-    <div class="prose"><div class="decision"><h3>Suppliers, not products</h3><p>Founders place orders with suppliers, so that’s the unit of work. A product list is still one click away.</p></div><div class="decision"><h3>Money next to every suggestion</h3><p>A small brand’s real limit is cash, so cost and lost sales sit beside every quantity.</p></div><div class="decision"><h3>Show confidence, not just numbers</h3><p>A forecast that hides its uncertainty gets ignored the first time it’s wrong.</p></div></div>
+    <div class="prose"><div class="decision"><h3>Suppliers, not products</h3><p>Founders place orders with suppliers, so that’s the unit of work. A product list is still one click away.</p></div><div class="decision"><h3>Money next to every suggestion</h3><p>A small brand’s real limit is cash, so cost and sales at risk sit beside every quantity.</p></div><div class="decision"><h3>Show confidence, not just numbers</h3><p>A forecast that hides its uncertainty gets ignored the first time it’s wrong.</p></div></div>
   </section>
 
 

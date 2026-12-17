@@ -352,6 +352,7 @@ a { color: inherit; }
 @media (max-width: 860px) { .phones--4 { grid-template-columns: repeat(2, minmax(0, 220px)); } }
 @media (max-width: 860px) { .sm--one { grid-template-columns: minmax(0, 1fr); } }
 .case--tray .outcomes li::before { background: var(--ink); }
+a.shot__frame { display: block; cursor: zoom-in; }
 
 /* Legal links in the footer base */
 .footer__legal { margin-left: 12px; color: var(--ink-muted); }
