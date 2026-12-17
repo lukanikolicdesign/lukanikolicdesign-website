@@ -1,5 +1,8 @@
+import { siteConfig } from '../config/site';
+
 export function GET() {
-	const body = `User-agent: *\nDisallow: /\n`;
+	const sitemap = new URL('/sitemap-index.xml', siteConfig.siteUrl).href;
+	const body = `User-agent: *\nAllow: /\n\nSitemap: ${sitemap}\n`;
 
 	return new Response(body, {
 		headers: {
