@@ -342,6 +342,7 @@ a { color: inherit; }
 /* Casper: keep the old 836px screenshot close to its real size */
 .story--framed .compare--img .compare__stage { max-width: 960px; margin-inline: auto; }
 @media (max-width: 860px) { .sm--wf { grid-template-columns: minmax(0, 1fr); } .sm--wf .sm__head { display: none; } }
+@media (max-width: 420px) { .nav__links { gap: 12px; } .nav__links a { font-size: 14px; } }
 
 /* Legal links in the footer base */
 .footer__legal { margin-left: 12px; color: var(--ink-muted); }
