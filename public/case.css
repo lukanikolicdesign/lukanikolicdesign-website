@@ -366,6 +366,13 @@ a.shot__frame { display: block; cursor: zoom-in; }
 html { overflow-x: clip; }
 @media (max-width: 600px) { .sm__marks li { width: 18px; height: 18px; margin: -9px 0 0 -9px; font-size: 10px; line-height: 18px; box-shadow: 0 0 0 1.5px #fff, 0 1px 4px rgb(21 23 28 / 0.3); } .sm__zoom::after, a.shot__frame::after { font-size: 11px; padding: 4px 8px; right: 6px; bottom: 6px; } }
 
+/* scroll-in reveal (reveal.js) */
+.js-reveal .rv { opacity: 0; transform: translateY(28px); transition: opacity 700ms cubic-bezier(.2,.7,.2,1) var(--rd, 0ms), transform 900ms cubic-bezier(.2,.7,.2,1) var(--rd, 0ms); }
+.js-reveal .rv--card { transform: translateY(44px) scale(.97); }
+.js-reveal .rv--media { transform: translateY(36px) scale(.985); }
+.js-reveal .rv.in { opacity: 1; transform: none; }
+@media print { .js-reveal .rv { opacity: 1 !important; transform: none !important; transition: none !important; } }
+
 /* Legal links in the footer base */
 .footer__legal { margin-left: 12px; color: var(--ink-muted); }
 .footer__cookie { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
