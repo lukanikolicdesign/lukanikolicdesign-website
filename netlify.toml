@@ -17,13 +17,8 @@
   status = 301
 
 [[redirects]]
-  from = "/resume"
-  to = "/resume.html"
-  status = 301
-
-[[redirects]]
   from = "/resume/"
-  to = "/resume.html"
+  to = "/resume"
   status = 301
 
 [[redirects]]
@@ -42,42 +37,27 @@
   status = 301
 
 [[redirects]]
-  from = "/work/recon"
-  to = "/work/recon.html"
-  status = 301
-
-[[redirects]]
   from = "/work/recon/"
-  to = "/work/recon.html"
-  status = 301
-
-[[redirects]]
-  from = "/work/casper"
-  to = "/work/casper.html"
+  to = "/work/recon"
   status = 301
 
 [[redirects]]
   from = "/work/casper/"
-  to = "/work/casper.html"
-  status = 301
-
-[[redirects]]
-  from = "/work/primestyle"
-  to = "/work/primestyle.html"
+  to = "/work/casper"
   status = 301
 
 [[redirects]]
   from = "/work/primestyle/"
-  to = "/work/primestyle.html"
+  to = "/work/primestyle"
   status = 301
 
 [[redirects]]
   from = "/work/mv-augusta"
-  to = "/work/mv-agusta.html"
+  to = "/work/mv-agusta"
   status = 301
 
 [[redirects]]
   from = "/work/mv-augusta/"
-  to = "/work/mv-agusta.html"
+  to = "/work/mv-agusta"
   status = 301
 
