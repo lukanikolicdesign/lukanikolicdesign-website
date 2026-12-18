@@ -377,6 +377,33 @@ html { overflow-x: clip; }
 .sm__stage > img, .sm__stage > picture, .sm__stage > picture > img { border-radius: calc(var(--sm-r, 14px) - 1px); }
 .sm__stage:not(.sm--wf .sm__stage) { --sm-r: 10px; }
 
+/* Mobile menu (nav.js adds .nav--js; without JS the links stay inline). */
+.nav__toggle { display: none; }
+@media (max-width: 640px) {
+  .nav--js .nav__toggle { display: inline-flex; align-items: center; gap: 10px; position: relative; min-height: 44px; margin-right: -8px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .nav__toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+  .nav__bars { position: relative; width: 20px; height: 12px; }
+  .nav__bars::before, .nav__bars::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform 260ms cubic-bezier(.2,.7,.3,1), top 260ms cubic-bezier(.2,.7,.3,1); }
+  .nav__bars::before { top: 1px; }
+  .nav__bars::after { top: 9px; }
+  .nav--open .nav__bars::before { top: 5px; transform: rotate(45deg); }
+  .nav--open .nav__bars::after { top: 5px; transform: rotate(-45deg); }
+  .nav--js .nav__links { display: none; }
+  .nav--open .nav__links { display: flex; flex-direction: column; gap: 0; position: fixed; inset: 0; z-index: 1; padding: 104px 24px 40px; background: var(--menu-bg, #2238c9); color: var(--menu-on, #fff); overflow-y: auto; overscroll-behavior: contain; animation: nav-in 220ms ease-out both; }
+  .nav--open .nav__links li { border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); animation: nav-item 360ms cubic-bezier(.2,.7,.3,1) both; animation-delay: calc(var(--i, 0) * 45ms + 60ms); }
+  .nav--open .nav__links li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+  .nav--open .nav__links a { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 8px 0; border: 0; font-size: clamp(2rem, 10vw, 2.75rem); font-weight: 800; font-stretch: 115%; letter-spacing: -0.02em; line-height: 1.05; white-space: normal; }
+  .nav--open .nav__links a::after { content: "→"; font-size: 0.6em; font-weight: 600; opacity: 0.7; }
+  .nav--open .nav__links a::before { display: none; }
+  .nav--open .nav__name, .nav--open .nav__toggle { position: relative; z-index: 2; }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  html.menu-open .nav-host { position: relative; z-index: 100; }
+}
+@keyframes nav-in { from { opacity: 0; } }
+@keyframes nav-item { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .nav--open .nav__links, .nav--open .nav__links li { animation: none; } .nav__bars::before, .nav__bars::after { transition: none; } }
+.field { --menu-bg: var(--c); --menu-on: var(--on); }
+
 /* Legal links in the footer base */
 .footer__legal { margin-left: 12px; color: var(--ink-muted); }
 .footer__cookie { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
